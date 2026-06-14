@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PromptiAI - Advanced AI Prompt Generator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">⚡</span>
+                <h1>PromptiAI</h1>
+            </div>
+            <div class="nav-links">
+                <button class="nav-btn active" data-tab="generator">Generator</button>
+                <button class="nav-btn" data-tab="library">My Library</button>
+                <button class="nav-btn" data-tab="templates">Templates</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Generator Tab -->
+        <div id="generator" class="tab-content active">
+            <div class="generator-grid">
+                <!-- Left Panel: Input Section -->
+                <div class="input-panel">
+                    <div class="panel-header">
+                        <h2>Create Your Perfect Prompt</h2>
+                        <p>Select AI type and customize parameters</p>
+                    </div>
+
+                    <!-- AI Type Selection -->
+                    <div class="form-group">
+                        <label class="form-label">AI Model Type</label>
+                        <div class="ai-type-grid">
+                            <button class="ai-type-btn active" data-ai="chatgpt">
+                                <span class="ai-icon">🤖</span>
+                                <span>ChatGPT</span>
+                            </button>
+                            <button class="ai-type-btn" data-ai="midjourney">
+                                <span class="ai-icon">🎨</span>
+                                <span>Midjourney</span>
+                            </button>
+                            <button class="ai-type-btn" data-ai="dalle">
+                                <span class="ai-icon">🖼️</span>
+                                <span>DALL-E</span>
+                            </button>
+                            <button class="ai-type-btn" data-ai="stable">
+                                <span class="ai-icon">✨</span>
+                                <span>Stable Diff</span>
+                            </button>
+                            <button class="ai-type-btn" data-ai="claude">
+                                <span class="ai-icon">🧠</span>
+                                <span>Claude</span>
+                            </button>
+                            <button class="ai-type-btn" data-ai="gemini">
+                                <span class="ai-icon">💎</span>
+                                <span>Gemini</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Category Selection -->
+                    <div class="form-group">
+                        <label class="form-label">Prompt Category</label>
+                        <select id="category" class="form-select">
+                            <option value="">Select Category</option>
+                            <option value="business">💼 Business & Marketing</option>
+                            <option value="creative">✍️ Creative Writing</option>
+                            <option value="coding">💻 Coding & Development</option>
+                            <option value="productivity">⚙️ Productivity</option>
+                            <option value="education">📚 Education & Learning</option>
+                            <option value="design">🎭 Design & Art</option>
+                            <option value="seo">🔍 SEO & Content</option>
+                            <option value="analysis">📊 Data Analysis</option>
+                            <option value="medical">⚕️ Medical & Health</option>
+                            <option value="legal">⚖️ Legal & Compliance</option>
+                            <option value="sales">💰 Sales & Conversion</option>
+                            <option value="custom">🔧 Custom</option>
+                        </select>
+                    </div>
+
+                    <!-- Tone/Style -->
+                    <div class="form-group">
+                        <label class="form-label">Tone & Style</label>
+                        <div class="tone-options">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="tone" value="professional"> Professional
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="tone" value="casual"> Casual
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="tone" value="creative"> Creative
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="tone" value="technical"> Technical
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="tone" value="friendly"> Friendly
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="tone" value="formal"> Formal
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Main Description -->
+                    <div class="form-group">
+                        <label class="form-label">What do you want to create?</label>
+                        <textarea id="description" class="form-textarea" placeholder="Describe what you want the prompt to do. Be specific and detailed..." rows="4"></textarea>
+                        <div class="char-count"><span id="charCount">0</span>/500</div>
+                    </div>
+
+                    <!-- Advanced Options -->
+                    <div class="form-group">
+                        <label class="form-label">Advanced Options</label>
+                        <div class="advanced-options">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="includeExamples"> Include Examples
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="addConstraints"> Add Constraints
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="addContext"> Add Context
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="optimizeLength"> Optimize for Length
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Generate Button -->
+                    <button id="generateBtn" class="btn-primary">
+                        <span class="btn-icon">✨</span>
+                        Generate Prompt
+                    </button>
+                </div>
+
+                <!-- Right Panel: Output Section -->
+                <div class="output-panel">
+                    <div class="panel-header">
+                        <h2>Generated Prompt</h2>
+                        <p>Your professional AI prompt</p>
+                    </div>
+
+                    <div id="outputContainer" class="output-container">
+                        <div class="empty-state">
+                            <div class="empty-icon">📝</div>
+                            <p>Your generated prompt will appear here</p>
+                            <small>Fill in the form and click "Generate Prompt" to get started</small>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div id="actionButtons" class="action-buttons" style="display: none;">
+                        <button id="copyBtn" class="btn-secondary">
+                            <span>📋</span> Copy to Clipboard
+                        </button>
+                        <button id="saveBtn" class="btn-secondary">
+                            <span>💾</span> Save to Library
+                        </button>
+                        <button id="downloadBtn" class="btn-secondary">
+                            <span>⬇️</span> Download CSV
+                        </button>
+                        <button id="optimizeBtn" class="btn-secondary">
+                            <span>🔧</span> Optimize
+                        </button>
+                    </div>
+
+                    <!-- Stats -->
+                    <div id="statsContainer" class="stats-container" style="display: none;">
+                        <div class="stat-item">
+                            <span class="stat-label">Words:</span>
+                            <span id="wordCount" class="stat-value">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Characters:</span>
+                            <span id="charCountOutput" class="stat-value">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Quality Score:</span>
+                            <span id="qualityScore" class="stat-value">0%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Library Tab -->
+        <div id="library" class="tab-content">
+            <div class="library-container">
+                <div class="library-header">
+                    <h2>📚 My Prompt Library</h2>
+                    <div class="library-controls">
+                        <input type="text" id="searchLibrary" class="search-input" placeholder="Search prompts...">
+                        <select id="filterLibrary" class="form-select">
+                            <option value="">All Categories</option>
+                            <option value="business">Business</option>
+                            <option value="creative">Creative</option>
+                            <option value="coding">Coding</option>
+                            <option value="productivity">Productivity</option>
+                            <option value="education">Education</option>
+                            <option value="design">Design</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="libraryList" class="library-list">
+                    <div class="empty-state">
+                        <div class="empty-icon">📭</div>
+                        <p>No prompts saved yet</p>
+                        <small>Generate and save prompts to build your library</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Templates Tab -->
+        <div id="templates" class="tab-content">
+            <div class="templates-container">
+                <div class="templates-header">
+                    <h2>📋 Prompt Templates</h2>
+                    <p>Pre-built templates to jumpstart your prompt creation</p>
+                </div>
+                <div id="templatesList" class="templates-grid">
+                    <!-- Templates will be populated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Modal for saving prompt -->
+    <div id="saveModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Save Prompt to Library</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Prompt Title</label>
+                    <input type="text" id="promptTitle" class="form-input" placeholder="Give your prompt a name">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Description (Optional)</label>
+                    <textarea id="promptDescription" class="form-textarea" placeholder="Add notes about this prompt" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Tags</label>
+                    <input type="text" id="promptTags" class="form-input" placeholder="Add tags separated by commas">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="cancelSave" class="btn-secondary">Cancel</button>
+                <button id="confirmSave" class="btn-primary">Save Prompt</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div id="modalOverlay" class="modal-overlay"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
